@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo_local_only
+      POSTGRES_DB: seminario
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U demo -d seminario']
+      interval: 2s
+      timeout: 3s
+      retries: 30

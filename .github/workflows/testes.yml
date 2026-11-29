@@ -1,0 +1,29 @@
+name: Testes de Migração PostgreSQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  laboratorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Verificar Docker
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Executar testes
+        run: bash testar.sh
+
+      - name: Encerrar laboratório
+        if: always()
+        working-directory: laboratorio
+        run: docker compose down -v
